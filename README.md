@@ -53,9 +53,24 @@ command continues where it stopped.
 | package runs outside the repository, gate correct | raster and table predictions identical to the repository predictor |
 | `pytest`: 34 tests pass | CPU |
 
-**Not done yet:** the real GPU runs (HPO + full training of the six models). No GPU result exists until they run.
-The reference scores of the earlier Kaggle runs are in `baselineReproduction/README.md` (best: MS-ResNet 0.6865,
-TempCNN 0.6835, PSE + L-TAE 9k 0.6732 Test A macro F1).
+## First GPU results (2026-11-30, NVIDIA RTX 4000 Ada, 19.55 GB; `outputs/logs/setup/env_report.json`)
+
+HPO (Optuna TPE) followed by training with `--from-hpo`, validation and Test A on the 400,000 held-out pixels:
+
+| Model | Parameters | HPO trials (complete) | Best epoch | Validation macro F1 | **Test A macro F1** | OA | kappa | Pixels/s |
+|---|---|---|---|---|---|---|---|---|
+| `inceptiontime` | 158,050 | 26 (11) | 12 | 0.6958 | **0.6912** | 0.8518 | 0.8372 | 337 k |
+| `transformer` | 422,114 | 30 (10) | 21 | 0.7005 | 0.6877 | 0.8466 | 0.8316 | 295 k |
+| `msresnet` | 2,127,842 | 30 (13) | 8 | 0.6921 | 0.6831 | 0.8457 | 0.8306 | 160 k |
+| `ltae` | 40,066 | 40 (21) | 8 | 0.7033 | 0.6767 | 0.8401 | 0.8246 | 1,054 k |
+
+Every run stopped by early stopping (patience 15) well before the 100 epoch budget. The reference scores of the
+earlier Kaggle runs are in `baselineReproduction/README.md` (best: MS-ResNet 0.6865, TempCNN 0.6835, PSE + L-TAE 9k
+0.6732 Test A macro F1). L-TAE is above its earlier score (0.6767 vs 0.6732) and MS-ResNet below its own (0.6831 vs
+0.6865); InceptionTime and the Transformer have no earlier counterpart, because neither finished on Kaggle.
+
+**Not done yet:** HPO and training of `tempcnn` (HPO running) and `lstm`; Test B (leave one area out), the ranking
+with bootstrap ties, the production fit and the package. The ranking decides nothing until all six models are in it.
 
 ## Repository layout
 

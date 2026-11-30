@@ -35,6 +35,8 @@ outputs/model/**/*.zip
 outputs/model/**/*.joblib
 outputs/model/smoke/
 outputs/model/**/*.bak-*/
+outputs/model/production/*
+!outputs/model/production/*_manifest.json
 
 # ---- HPO databases (Optuna SQLite studies) and their backups
 outputs/hpo/**/*.db
@@ -42,11 +44,14 @@ outputs/hpo/**/*.db-journal
 outputs/hpo/**/*.db.bak-*
 outputs/hpo/.gpu_hpo.lock
 
-# ---- embeddings / caches / logs
-outputs/embeddings/**
-!outputs/embeddings/README.md
-!outputs/embeddings/**/.gitkeep
+# ---- embeddings (arrays stay local; manifests / READMEs are committed) / caches / logs
+outputs/embeddings/**/*.npy
+outputs/embeddings/**/*.npz
+outputs/embeddings/**/*.pt
+outputs/embeddings/**/*.h5
+outputs/embeddings/**/*.parquet
 outputs/logs/**/*.log
+outputs/logs/setup/env_report_*.json
 *.tmp
 
 # ---- rasters and archives

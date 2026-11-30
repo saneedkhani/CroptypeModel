@@ -1,0 +1,22 @@
+{
+ "trial": 21,
+ "state": "complete",
+ "value": 0.696701230206282,
+ "reason": null,
+ "params": {
+  "optim.lr": 0.001734266242129596,
+  "optim.weight_decay": 3.453071690296853e-05,
+  "train.batch_size": 128,
+  "train.augment_jitter": 0.01,
+  "loss.label_smoothing": 0.0942867782176233,
+  "scheduler.name": "cosine",
+  "model.hidden_dims": 64,
+  "model.blocks_per_stage": 1,
+  "model.dropout": 0.34502599760838726
+ },
+ "best_epoch": 5,
+ "epochs_run": 13,
+ "n_params": 2127842,
+ "minutes": 1.7,
+ "finished": "2026-11-30T16:04:51"
+}

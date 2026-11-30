@@ -1,0 +1,98 @@
+{
+ "run": "ltae_A_hpo",
+ "split": "A",
+ "resolved_config": {
+  "seed": 42,
+  "data": {
+   "min_class_px": 2000,
+   "split": [
+    0.7,
+    0.1,
+    0.2
+   ],
+   "train_cap": 10000,
+   "val_cap": 2000,
+   "test_cap": 400000,
+   "loao_min_areas": 3,
+   "loao_min_px_area": 1000,
+   "loao_train_cap": 4000,
+   "loao_test_cap": 100000,
+   "final_cap": 20000,
+   "normalise": true
+  },
+  "train": {
+   "epochs": 100,
+   "patience": 15,
+   "min_delta": 0.0,
+   "batch_size": 128,
+   "augment_jitter": 0.0,
+   "grad_clip": 1.0
+  },
+  "optim": {
+   "name": "adam",
+   "lr": 0.002202213880569306,
+   "weight_decay": 4.7299756625844614e-07
+  },
+  "scheduler": {
+   "name": "none",
+   "warmup_epochs": 2,
+   "min_lr_ratio": 0.01,
+   "plateau_factor": 0.5,
+   "plateau_patience": 4
+  },
+  "loss": {
+   "name": "ce",
+   "label_smoothing": 0.025716300826171067,
+   "focal_gamma": 1.0,
+   "class_weight": "none"
+  },
+  "runtime": {
+   "device": "auto",
+   "amp": false,
+   "amp_dtype": "bf16",
+   "eval_batch_size": 32768,
+   "data_on_gpu": true,
+   "num_threads": 0,
+   "cudnn_benchmark": true,
+   "allow_tf32": true
+  },
+  "checkpoint": {
+   "save_epoch_weights": true,
+   "keep_epoch_weights": "all"
+  },
+  "hpo_limits": {
+   "max_batch_size": 4096
+  },
+  "_config_files": [
+   "configs/train_config.yaml",
+   "configs/train_20gb.yaml"
+  ],
+  "model": {
+   "embed_dims": [
+    32,
+    64
+   ],
+   "d_model": 128,
+   "n_head": 8,
+   "d_k": 16,
+   "dropout": 0.17811751891687305,
+   "decoder_dims": [
+    64,
+    32
+   ]
+  },
+  "model_name": "ltae"
+ },
+ "meta": {
+  "params_source": "hpo",
+  "cli": [
+   "train",
+   "--model",
+   "ltae",
+   "--from-hpo"
+  ],
+  "run": "ltae_A_hpo",
+  "split": "A"
+ },
+ "written": "2026-11-30T14:48:37"
+}

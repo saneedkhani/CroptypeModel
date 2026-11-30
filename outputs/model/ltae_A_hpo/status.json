@@ -1,0 +1,34 @@
+{
+ "state": "completed",
+ "model": "ltae",
+ "epoch": 23,
+ "epochs_planned": 100,
+ "patience": 15,
+ "best_epoch": 8,
+ "best_val_macro_f1": 0.703329,
+ "bad_epochs": 15,
+ "n_params": 40066,
+ "training_hash": "59a04acf3680e035",
+ "device": "cuda",
+ "sessions": [
+  {
+   "time": "2026-11-30T14:19:14",
+   "mode": "started",
+   "from_epoch": 1,
+   "device": "cuda"
+  }
+ ],
+ "meta": {
+  "params_source": "hpo",
+  "cli": [
+   "train",
+   "--model",
+   "ltae",
+   "--from-hpo"
+  ],
+  "run": "ltae_A_hpo",
+  "split": "A"
+ },
+ "updated": "2026-11-30T14:48:38",
+ "stop_reason": "early_stopping"
+}

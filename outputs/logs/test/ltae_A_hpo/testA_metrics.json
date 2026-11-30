@@ -1,0 +1,32 @@
+{
+ "run": "ltae_A_hpo",
+ "model": "ltae",
+ "n_params": 40066,
+ "best_epoch": 8,
+ "export": "epoch_validated_008.pt",
+ "frozen": false,
+ "export_sha256": "66bcc8b2bb316649c02765914e49f3b1f5c62cf0983e7f787a8ecffbd8f906c1",
+ "smoke": false,
+ "test": "A",
+ "test_pixels": 400000,
+ "classes": 34,
+ "metrics": {
+  "macro_F1": 0.6766635815395816,
+  "OA": 0.840115,
+  "kappa": 0.824623694626712,
+  "weighted_F1": 0.8511754090502522
+ },
+ "val_metrics": {
+  "macro_F1": 0.703364,
+  "OA": 0.786856,
+  "kappa": 0.778456,
+  "weighted_F1": 0.783822,
+  "val_loss": 0.804709
+ },
+ "predict_seconds": 0.38,
+ "pixels_per_second": 1054313,
+ "device": "cuda",
+ "mean_confidence": 0.8634408712387085,
+ "share_confidence_below_0_5": 0.09233,
+ "created": "2026-11-30T14:48:43"
+}

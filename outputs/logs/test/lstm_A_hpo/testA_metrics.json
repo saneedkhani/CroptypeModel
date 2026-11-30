@@ -1,0 +1,32 @@
+{
+ "run": "lstm_A_hpo",
+ "model": "lstm",
+ "n_params": 423224,
+ "best_epoch": 14,
+ "export": "epoch_validated_014.pt",
+ "frozen": false,
+ "export_sha256": "ffabbedab0ee78e230c90dae34380a06b711a15807c1c2f897baa8130fb421a5",
+ "smoke": false,
+ "test": "A",
+ "test_pixels": 400000,
+ "classes": 34,
+ "metrics": {
+  "macro_F1": 0.6810638029700368,
+  "OA": 0.84677,
+  "kappa": 0.8316423546302266,
+  "weighted_F1": 0.8567416911593446
+ },
+ "val_metrics": {
+  "macro_F1": 0.700602,
+  "OA": 0.779889,
+  "kappa": 0.771256,
+  "weighted_F1": 0.778026,
+  "val_loss": 0.872113
+ },
+ "predict_seconds": 1.25,
+ "pixels_per_second": 319198,
+ "device": "cuda",
+ "mean_confidence": 0.8227024078369141,
+ "share_confidence_below_0_5": 0.1135475,
+ "created": "2026-11-30T16:47:11"
+}

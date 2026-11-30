@@ -1,0 +1,34 @@
+{
+ "state": "completed",
+ "model": "lstm",
+ "epoch": 29,
+ "epochs_planned": 100,
+ "patience": 15,
+ "best_epoch": 14,
+ "best_val_macro_f1": 0.700602,
+ "bad_epochs": 15,
+ "n_params": 423224,
+ "training_hash": "766bf07c6283229e",
+ "device": "cuda",
+ "sessions": [
+  {
+   "time": "2026-11-30T16:45:31",
+   "mode": "started",
+   "from_epoch": 1,
+   "device": "cuda"
+  }
+ ],
+ "meta": {
+  "params_source": "hpo",
+  "cli": [
+   "train",
+   "--model",
+   "lstm",
+   "--from-hpo"
+  ],
+  "run": "lstm_A_hpo",
+  "split": "A"
+ },
+ "updated": "2026-11-30T16:47:01",
+ "stop_reason": "early_stopping"
+}

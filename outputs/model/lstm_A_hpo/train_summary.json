@@ -1,0 +1,14 @@
+{
+ "best_val_macro_f1": 0.7006021709506243,
+ "best_epoch": 14,
+ "epochs_run": 29,
+ "n_params": 423224,
+ "mode": "started",
+ "device": "cuda",
+ "seconds": 91.0,
+ "stop_reason": "early_stopping",
+ "training_hash": "766bf07c6283229e",
+ "run": "lstm_A_hpo",
+ "split": "A",
+ "finished": "2026-11-30T16:47:01"
+}

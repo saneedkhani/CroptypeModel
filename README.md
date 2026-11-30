@@ -47,9 +47,9 @@ command continues where it stopped.
 |---|---|
 | data pipeline reproduces the earlier tests exactly | 1,821,669 cropland pixels, 34 classes, per-class train / test counts identical to `configs/reference_testA.json` |
 | all six models train, export (unfrozen + frozen) and predict | `python -m src.code.train smoke --model <m>` on real data (CPU) |
-| an interrupted and resumed run equals an uninterrupted one | bit-identical weights and history (`tests/test_engine.py`) |
+| an interrupted and resumed run equals an uninterrupted one | bit-identical weights and history on CPU (`tests/test_engine.py`); on a GPU cuDNN autotuning can change the last digits |
 | HPO resumes, extends, keeps old studies with `--fresh` | CPU smoke studies |
-| full chain train -> validate -> Test A -> Test B -> compare -> final -> package | CPU run with 2 epochs on the full Test A data |
+| `setup/run_pipeline.sh` end to end (data, tests, smoke, HPO, train, validate, Test A, Test B, compare, final, package) | fresh clone, CPU, 2 models with the budget cut to 1 epoch / 2 trials: exit 0, package self-test passed |
 | package runs outside the repository, gate correct | raster and table predictions identical to the repository predictor |
 | `pytest`: 34 tests pass | CPU |
 

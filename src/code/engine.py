@@ -487,6 +487,11 @@ class Predictor:
         self.device = get_device(device)
         self.batch = int(batch)
         self.frozen = self.path.name.endswith("_frozen.pt")
+        if self.frozen and self.device.type != "cpu":
+            # the frozen TorchScript file is traced on CPU and may contain CPU-only constants (e.g. RNN initial
+            # states); it is the CPU deployment format - on a GPU use the unfrozen epoch_validated_XXX.pt export
+            LOG.info("frozen TorchScript model %s runs on CPU (use the unfrozen export for GPU inference)", self.path.name)
+            self.device = torch.device("cpu")
         if self.frozen:
             extra = {FROZEN_META: ""}
             self.ts = torch.jit.load(str(self.path), map_location=self.device, _extra_files=extra)

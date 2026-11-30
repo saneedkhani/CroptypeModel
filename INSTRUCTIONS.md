@@ -180,8 +180,9 @@ studies; `python -m src.code.hpo run --model tempcnn --n-trials 60` raises the t
   and `history.csv`; of an HPO study: `python -m src.code.hpo status` and `outputs/hpo/<model>/trial_*/result.json`.
 * GPU: `nvidia-smi -l 5`.
 * After a crash, power cut or Ctrl+C, run the same command (or `run_pipeline`) again. The log says
-  `RESUMED ... from latest.pt` for a resumed run and `STARTED` for a new one; a resumed run gives the same weights as an
-  uninterrupted one. A killed HPO trial is marked failed and retried.
+  `RESUMED ... from latest.pt` for a resumed run and `STARTED` for a new one. A resumed run continues exactly where it
+  stopped (model, optimizer, scheduler, RNG and early-stopping state); on CPU it is bit-identical to an uninterrupted
+  run, on a GPU cuDNN autotuning can change the last digits. A killed HPO trial is marked failed and retried.
 * A run refuses to resume when its training settings changed (`trained with different settings`): use the old settings,
   or `--fresh`, or a new `--run-name`.
 
@@ -235,7 +236,9 @@ The production model itself is `outputs/model/production/croptype_model.zip` (it
 | Problem | Fix |
 |---|---|
 | `CUDA usable: False` | `nvidia-smi` must work (install / update the NVIDIA driver), then `FORCE_TORCH=1 bash setup/setup_env.sh` (PowerShell `-ForceTorch`); or force a wheel: `TORCH_CUDA=cu121 bash setup/setup_env.sh` |
+| `ensurepip is not available` (Ubuntu / Debian) | install the venv module, e.g. `sudo apt install python3.12-venv`, then run `bash setup/setup_env.sh` again |
 | `ExecutionPolicy` error in PowerShell | start scripts with `powershell -ExecutionPolicy Bypass -File ...` |
+| frozen model on a GPU | `*_frozen.pt` (TorchScript) always runs on CPU; GPU inference uses the unfrozen `epoch_validated_XXX.pt` automatically |
 | Kaggle `401` / `You must authenticate` | token file `~/.kaggle/access_token` (or `kaggle.json`) or `KAGGLE_API_TOKEN` in `.env`; generate a new token on kaggle.com -> Settings -> API |
 | `reference check FAILED` | the data differs from the earlier runs (other files / settings); results are not comparable - re-download the dataset, keep `configs/train_config.yaml` `data:` unchanged |
 | `trained with different settings` | resume with the same settings, or `--fresh` / another `--run-name` |

@@ -167,8 +167,11 @@ def cmd_smoke(paths: Paths, args) -> int:
     out = pr.predict(Xte[:10])
     check("predict(): CDL codes and class names", (out["cdl_code"] > 0).all() and all(out["class_name"]), out["class_name"][:3].tolist())
     if vinfo["export"].get("frozen"):
-        Pf = Predictor(run_dir / vinfo["export"]["frozen"], batch=4096).predict_proba(Xte)
-        check("frozen model gives the same probabilities", float(np.abs(P - Pf).max()) < 1e-4, dict(max_abs_diff=float(np.abs(P - Pf).max())))
+        # both on CPU: on a GPU, TF32 / cuDNN numerics differ from CPU by more than the tolerance
+        Pc = Predictor(exp, "cpu", 4096).predict_proba(Xte)
+        Pf = Predictor(run_dir / vinfo["export"]["frozen"], "cpu", 4096).predict_proba(Xte)
+        check("frozen model gives the same probabilities (CPU)", float(np.abs(Pc - Pf).max()) < 1e-4,
+              dict(max_abs_diff=float(np.abs(Pc - Pf).max()), gpu_vs_cpu_same_class=float((P.argmax(1) == Pc.argmax(1)).mean())))
     ok = all(c["ok"] for c in checks)
     report = dict(model=args.model, time=now_iso(), passed=ok, run_dir=str(run_dir), checks=checks, runtime=rep_rt)
     write_json(paths.log_dir("train") / f"{name}_report.json", report)

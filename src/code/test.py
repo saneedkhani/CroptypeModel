@@ -177,7 +177,8 @@ def compare(paths: Paths, rule: str = "lightest_tied", n_boot: int = 20000) -> d
     if not rows:
         raise RuntimeError("nothing to compare: run `test.py testa` first (or add reference results in outputs/logs/reproduction)")
     R = pd.DataFrame(rows)
-    R["_k"] = R.model + R.macro_F1.round(4).astype(str)                 # the same reference model in two result files
+    # the same reference model can appear in two reference result files -> keep one; repository runs are never merged
+    R["_k"] = np.where(R["packable"].astype(bool), R["name"], R["model"] + "|" + R["macro_F1"].round(4).astype(str))
     R = R.drop_duplicates("_k").drop(columns="_k").sort_values("macro_F1", ascending=False).reset_index(drop=True)
     best = R["name"].iloc[0]
     fb = f1s.get(best)
@@ -196,11 +197,11 @@ def compare(paths: Paths, rule: str = "lightest_tied", n_boot: int = 20000) -> d
             gaps.append(float(dlt.mean())), cis.append(f"[{lo:+.3f}, {hi:+.3f}]"), tied.append(bool(lo <= 0))
     R.insert(0, "rank", np.arange(1, len(R) + 1))
     R["gap_to_best"], R["gap_CI95"], R["tied_with_best"] = np.round(gaps, 4), cis, tied
-    ours = R[R.packable]
+    ours = R[R["packable"].astype(bool)]
     pick, why = None, ""
     if len(ours):
         if rule == "lightest_tied":
-            t = ours[ours.tied_with_best]
+            t = ours[ours["tied_with_best"].astype(bool)]
             if len(t):
                 pick = t.sort_values(["parameters", "macro_F1"], ascending=[True, False]).iloc[0]
                 why = f"fewest parameters among the {len(t)} repository run(s) tied with the best model ({best})"

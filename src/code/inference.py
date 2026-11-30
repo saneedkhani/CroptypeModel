@@ -40,14 +40,16 @@ if str(_ROOT) not in sys.path:
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from src.code.common import (FEATURES, LOG, Paths, add_common_args, backup_path, now_iso, read_json, setup_logging,  # noqa: E402
-                             sha256_file, write_json)
+from src.code.common import (FEATURES, LOG, Paths, add_common_args, backup_path, get_device, now_iso, read_json,  # noqa: E402
+                             setup_logging, sha256_file, write_json)
 from src.code.engine import DEFAULT_CROPLAND_THRESHOLD, Predictor  # noqa: E402
 
 NODATA = -32768
 
 
-def resolve_model_path(paths: Paths, model: str, prefer_frozen: bool = True) -> Path:
+def resolve_model_path(paths: Paths, model: str, prefer_frozen: bool = True, device: str = "auto") -> Path:
+    """A .pt path as given, or the validated export of a run: the frozen TorchScript file for CPU inference, the
+    unfrozen export when the prediction runs on a GPU (frozen files are CPU-only, see engine.Predictor)."""
     p = Path(model)
     if p.suffix == ".pt" and p.exists():
         return p
@@ -55,7 +57,8 @@ def resolve_model_path(paths: Paths, model: str, prefer_frozen: bool = True) -> 
     if not man_p.exists():
         raise FileNotFoundError(f"{model!r} is neither a .pt file nor a validated run (missing {man_p}; run validate.py first)")
     man = read_json(man_p)
-    key = "frozen" if prefer_frozen and man["export"].get("frozen") else "export"
+    on_gpu = get_device(device).type == "cuda"
+    key = "frozen" if prefer_frozen and not on_gpu and man["export"].get("frozen") else "export"
     return paths.run_dir(model) / man["export"][key]
 
 
@@ -145,7 +148,7 @@ def read_table(path: Path) -> pd.DataFrame:
 
 
 def cmd_predict(paths: Paths, a) -> int:
-    mp = resolve_model_path(paths, a.model, not a.unfrozen)
+    mp = resolve_model_path(paths, a.model, not a.unfrozen, a.device)
     pr = Predictor(mp, a.device)
     df = read_table(Path(a.input))
     missing = [c for c in FEATURES if c not in df.columns]
@@ -181,7 +184,7 @@ def cmd_predict(paths: Paths, a) -> int:
 
 
 def cmd_raster(paths: Paths, a) -> int:
-    mp = resolve_model_path(paths, a.model, not a.unfrozen)
+    mp = resolve_model_path(paths, a.model, not a.unfrozen, a.device)
     pr = Predictor(mp, a.device)
 
     def predict_fn(X):
@@ -220,7 +223,7 @@ class CropTypeModel:
     def __init__(self, device="cpu"):
         self.device = torch.device(device)
         frozen = os.path.join(HERE, "model", "model_frozen.pt")
-        if os.path.exists(frozen):
+        if os.path.exists(frozen) and self.device.type == "cpu":    # frozen TorchScript = CPU format; GPU -> unfrozen
             extra = {"croptype_meta.json": ""}
             self.ts = torch.jit.load(frozen, map_location=self.device, _extra_files=extra)
             self.meta = json.loads(extra["croptype_meta.json"])

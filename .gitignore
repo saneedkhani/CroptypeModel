@@ -1,0 +1,65 @@
+# Files that stay LOCAL (never committed). Many of them are the most expensive files of the project - do not delete them
+# casually (AGENTS.md "Preserve working state"). See README.md "What is committed and what stays local".
+
+# ---- secrets / credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+access_token
+.kaggle/
+
+# ---- Python environments and caches
+.venv/
+venv/
+env/
+geocrop_env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# ---- data (Kaggle download and processed arrays)
+src/data/raw/*
+!src/data/raw/README.md
+src/data/processed/*
+!src/data/processed/README.md
+
+# ---- model files (training checkpoints, epoch weights, exports, packages)
+outputs/model/**/*.pt
+outputs/model/**/*.pth
+outputs/model/**/*.tmp
+outputs/model/**/*.zip
+outputs/model/**/*.joblib
+outputs/model/smoke/
+outputs/model/**/*.bak-*/
+
+# ---- HPO databases (Optuna SQLite studies) and their backups
+outputs/hpo/**/*.db
+outputs/hpo/**/*.db-journal
+outputs/hpo/**/*.db.bak-*
+outputs/hpo/.gpu_hpo.lock
+
+# ---- embeddings / caches / logs
+outputs/embeddings/**
+!outputs/embeddings/README.md
+!outputs/embeddings/**/.gitkeep
+outputs/logs/**/*.log
+*.tmp
+
+# ---- rasters and archives
+*.tif
+*.tiff
+*.zip
+
+# ---- research papers (PDFs stay local: copyright and size; see researchPapers/README.md)
+researchPapers/**/*.pdf
+
+# ---- OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

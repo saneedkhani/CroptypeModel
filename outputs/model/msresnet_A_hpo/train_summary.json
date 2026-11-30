@@ -1,0 +1,14 @@
+{
+ "best_val_macro_f1": 0.6920902331263337,
+ "best_epoch": 8,
+ "epochs_run": 23,
+ "n_params": 2127842,
+ "mode": "started",
+ "device": "cuda",
+ "seconds": 92.9,
+ "stop_reason": "early_stopping",
+ "training_hash": "8b95609a2ec7111e",
+ "run": "msresnet_A_hpo",
+ "split": "A",
+ "finished": "2026-11-30T16:10:25"
+}

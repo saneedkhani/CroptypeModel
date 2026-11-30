@@ -1,0 +1,23 @@
+{
+ "trial": 1,
+ "state": "complete",
+ "value": 0.6885134601658864,
+ "reason": null,
+ "params": {
+  "optim.lr": 0.00019010245319870352,
+  "optim.weight_decay": 2.8888383623653188e-06,
+  "train.batch_size": 512,
+  "train.augment_jitter": 0.01,
+  "loss.label_smoothing": 0.06075448519014384,
+  "scheduler.name": "none",
+  "model.n_head": 8,
+  "model.d_k": 16,
+  "model.dropout": 0.17606099749584053,
+  "loss.name": "focal"
+ },
+ "best_epoch": 28,
+ "epochs_run": 30,
+ "n_params": 40066,
+ "minutes": 0.52,
+ "finished": "2026-11-30T13:52:03"
+}

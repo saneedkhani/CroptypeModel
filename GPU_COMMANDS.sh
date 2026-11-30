@@ -11,7 +11,7 @@
 # Options:  ARCHIVE=/path/to/archive.zip   MODELS="ltae tempcnn"   (defaults below)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-ARCHIVE="${ARCHIVE:-../archive.zip}"
+ARCHIVE="${ARCHIVE:-archive.zip}"
 MODELS="${MODELS:-ltae inceptiontime transformer msresnet tempcnn lstm}"
 
 # 1. Environment: .venv + PyTorch CUDA build matching the driver + requirements (prints the GPU at the end)

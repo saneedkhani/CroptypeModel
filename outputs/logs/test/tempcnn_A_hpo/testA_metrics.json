@@ -1,0 +1,32 @@
+{
+ "run": "tempcnn_A_hpo",
+ "model": "tempcnn",
+ "n_params": 649762,
+ "best_epoch": 13,
+ "export": "epoch_validated_013.pt",
+ "frozen": false,
+ "export_sha256": "06ede81ee70bd4fc816c6b041cfcf779af83a511664c40ee58294e40010e367d",
+ "smoke": false,
+ "test": "A",
+ "test_pixels": 400000,
+ "classes": 34,
+ "metrics": {
+  "macro_F1": 0.6985598732757508,
+  "OA": 0.856065,
+  "kappa": 0.8418446932850089,
+  "weighted_F1": 0.8645088764178573
+ },
+ "val_metrics": {
+  "macro_F1": 0.709799,
+  "OA": 0.784656,
+  "kappa": 0.776166,
+  "weighted_F1": 0.781703,
+  "val_loss": 0.798015
+ },
+ "predict_seconds": 0.47,
+ "pixels_per_second": 855204,
+ "device": "cuda",
+ "mean_confidence": 0.8584350943565369,
+ "share_confidence_below_0_5": 0.08609,
+ "created": "2026-11-30T16:25:45"
+}

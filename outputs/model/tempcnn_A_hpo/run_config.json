@@ -1,0 +1,89 @@
+{
+ "run": "tempcnn_A_hpo",
+ "split": "A",
+ "resolved_config": {
+  "seed": 42,
+  "data": {
+   "min_class_px": 2000,
+   "split": [
+    0.7,
+    0.1,
+    0.2
+   ],
+   "train_cap": 10000,
+   "val_cap": 2000,
+   "test_cap": 400000,
+   "loao_min_areas": 3,
+   "loao_min_px_area": 1000,
+   "loao_train_cap": 4000,
+   "loao_test_cap": 100000,
+   "final_cap": 20000,
+   "normalise": true
+  },
+  "train": {
+   "epochs": 100,
+   "patience": 15,
+   "min_delta": 0.0,
+   "batch_size": 256,
+   "augment_jitter": 0.0,
+   "grad_clip": 1.0
+  },
+  "optim": {
+   "name": "adamw",
+   "lr": 0.0002911319782692178,
+   "weight_decay": 4.56907602935849e-06
+  },
+  "scheduler": {
+   "name": "none",
+   "warmup_epochs": 2,
+   "min_lr_ratio": 0.01,
+   "plateau_factor": 0.5,
+   "plateau_patience": 4
+  },
+  "loss": {
+   "name": "ce",
+   "label_smoothing": 0.066086733727292,
+   "focal_gamma": 1.0,
+   "class_weight": "none"
+  },
+  "runtime": {
+   "device": "auto",
+   "amp": false,
+   "amp_dtype": "bf16",
+   "eval_batch_size": 32768,
+   "data_on_gpu": true,
+   "num_threads": 0,
+   "cudnn_benchmark": true,
+   "allow_tf32": true
+  },
+  "checkpoint": {
+   "save_epoch_weights": true,
+   "keep_epoch_weights": "all"
+  },
+  "hpo_limits": {
+   "max_batch_size": 4096
+  },
+  "_config_files": [
+   "configs/train_config.yaml",
+   "configs/train_20gb.yaml"
+  ],
+  "model": {
+   "hidden_dims": 128,
+   "kernel_size": 5,
+   "dropout": 0.23878936675630508
+  },
+  "model_name": "tempcnn"
+ },
+ "meta": {
+  "params_source": "hpo",
+  "cli": [
+   "train",
+   "--model",
+   "tempcnn",
+   "--from-hpo"
+  ],
+  "run": "tempcnn_A_hpo",
+  "split": "A"
+ },
+ "written": "2026-11-30T16:24:57"
+}

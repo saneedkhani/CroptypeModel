@@ -1,0 +1,34 @@
+{
+ "state": "completed",
+ "model": "inceptiontime",
+ "epoch": 27,
+ "epochs_planned": 100,
+ "patience": 15,
+ "best_epoch": 12,
+ "best_val_macro_f1": 0.695826,
+ "bad_epochs": 15,
+ "n_params": 158050,
+ "training_hash": "610fe9caf60c9d63",
+ "device": "cuda",
+ "sessions": [
+  {
+   "time": "2026-11-30T15:01:34",
+   "mode": "started",
+   "from_epoch": 1,
+   "device": "cuda"
+  }
+ ],
+ "meta": {
+  "params_source": "hpo",
+  "cli": [
+   "train",
+   "--model",
+   "inceptiontime",
+   "--from-hpo"
+  ],
+  "run": "inceptiontime_A_hpo",
+  "split": "A"
+ },
+ "updated": "2026-11-30T15:02:23",
+ "stop_reason": "early_stopping"
+}

@@ -1,0 +1,32 @@
+{
+ "run": "inceptiontime_A_hpo",
+ "model": "inceptiontime",
+ "n_params": 158050,
+ "best_epoch": 12,
+ "export": "epoch_validated_012.pt",
+ "frozen": false,
+ "export_sha256": "aeff746ee055e77b51e14a827ba012e5fe1c74d77505d97953fbee7b715483e8",
+ "smoke": false,
+ "test": "A",
+ "test_pixels": 400000,
+ "classes": 34,
+ "metrics": {
+  "macro_F1": 0.6912104893708824,
+  "OA": 0.851825,
+  "kappa": 0.8372113250218629,
+  "weighted_F1": 0.8608127271243854
+ },
+ "val_metrics": {
+  "macro_F1": 0.69561,
+  "OA": 0.781205,
+  "kappa": 0.772578,
+  "weighted_F1": 0.778453,
+  "val_loss": 0.843682
+ },
+ "predict_seconds": 1.19,
+ "pixels_per_second": 337381,
+ "device": "cuda",
+ "mean_confidence": 0.8073069453239441,
+ "share_confidence_below_0_5": 0.119465,
+ "created": "2026-11-30T15:02:32"
+}

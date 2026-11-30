@@ -1,0 +1,77 @@
+{
+ "package": "croptype_model",
+ "built": "2026-11-30T16:51:11",
+ "run": "final_inceptiontime_A_hpo",
+ "metrics_run": "inceptiontime_A_hpo",
+ "model": "inceptiontime",
+ "parameters": 158050,
+ "split_trained": "final",
+ "best_epoch": 20,
+ "val_metrics": {
+  "macro_F1": 0.698252,
+  "OA": 0.781981,
+  "kappa": 0.773284,
+  "weighted_F1": 0.777068,
+  "val_loss": 0.836309
+ },
+ "test_A": {
+  "macro_F1": 0.6912104893708824,
+  "OA": 0.851825,
+  "kappa": 0.8372113250218629,
+  "weighted_F1": 0.8608127271243854
+ },
+ "test_B": {
+  "mean_macro_F1": 0.33292783510867463,
+  "worst_macro_F1": 0.12724072145651,
+  "areas": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ "production_pick": {
+  "rule": "lightest_tied",
+  "best_overall": "tempcnn_A_hpo",
+  "production_run": "inceptiontime_A_hpo",
+  "reason": "fewest parameters among the 2 repository run(s) tied with the best model (tempcnn_A_hpo)",
+  "production": {
+   "rank": 2,
+   "name": "inceptiontime_A_hpo",
+   "source": "this repository",
+   "model": "inceptiontime",
+   "parameters": 158050.0,
+   "macro_F1": 0.6912104893708824,
+   "OA": 0.851825,
+   "kappa": 0.8372113250218629,
+   "weighted_F1": 0.8608127271243854,
+   "testB_mean_macro_F1": 0.33292783510867463,
+   "testB_worst_area": 0.12724072145651,
+   "testB_areas": 8.0,
+   "predict_s_400k": 1.19,
+   "packable": true,
+   "gap_to_best": 0.0073,
+   "gap_CI95": "[-0.004, +0.021]",
+   "tied_with_best": true
+  },
+  "created": "2026-11-30T16:48:54"
+ },
+ "cropland_gate": "crop type only where cropland probability >= 0.35",
+ "input": "77 values per pixel = 7 months (Apr..Oct) x 11 (B02 B03 B04 B05 B06 B07 B08 B8A B11 B12 NDVI), month-major, reflectance 0-1",
+ "output": "CDL crop code (model/classes.json; 9999 = other crops; 0 = ignored by the cropland gate)",
+ "frozen": true,
+ "export_sha256": "59cddd19371314b3f490dbc6ca13c311eed3e846653ff92c190c4023d43f2ee2",
+ "zip": "croptype_model.zip",
+ "zip_sha256": "5223c1e6dcb33317627421484e8a42c16fb446afa3f3822cdd36a071133cefdd",
+ "selftest": {
+  "ok": true,
+  "pixels": 2000,
+  "max_abs_diff": 7.748603820800781e-07,
+  "cropland_gate_ok": true,
+  "same_class": 1.0
+ }
+}

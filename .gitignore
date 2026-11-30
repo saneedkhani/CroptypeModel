@@ -59,6 +59,11 @@ outputs/logs/setup/env_report_*.json
 *.tiff
 *.zip
 
+# ---- local copy of the Kaggle dataset (archive.zip and the folder it unpacks to: ~1.6 GB of
+# parquet / GeoTIFF / info JSON). Downloaded by setup/download_data.sh, never committed.
+/archive.zip
+/archive/
+
 # ---- research papers (PDFs stay local: copyright and size; see researchPapers/README.md)
 researchPapers/**/*.pdf
 
@@ -68,3 +73,4 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+.claude/settings.local.json

@@ -63,6 +63,7 @@ HPO (Optuna TPE) followed by training with `--from-hpo`, validation and Test A o
 | `inceptiontime` | 158,050 | 26 (11) | 12 | 0.6958 | 0.6912 | 0.8518 | 0.8372 | 337 k |
 | `transformer` | 422,114 | 30 (10) | 21 | 0.7005 | 0.6877 | 0.8466 | 0.8316 | 295 k |
 | `msresnet` | 2,127,842 | 30 (13) | 8 | 0.6921 | 0.6831 | 0.8457 | 0.8306 | 160 k |
+| `lstm` | 423,224 | 40 (21) | 14 | 0.7006 | 0.6811 | 0.8468 | 0.8316 | 319 k |
 | `ltae` | 40,066 | 40 (21) | 8 | 0.7033 | 0.6767 | 0.8401 | 0.8246 | 1,054 k |
 
 Every run stopped by early stopping (patience 15) well before the 100 epoch budget. The reference scores of the
@@ -71,8 +72,24 @@ earlier Kaggle runs are in `baselineReproduction/README.md` (best: MS-ResNet 0.6
 MS-ResNet is below its own (0.6831 vs 0.6865); InceptionTime and the Transformer have no earlier counterpart, because
 neither finished on Kaggle.
 
-**Not done yet:** HPO and training of `lstm` (HPO running); Test B (leave one area out), the ranking with bootstrap
-ties, the production fit and the package. The ranking decides nothing until all six models are in it.
+`lstm` is a bidirectional GRU after HPO (423,224 parameters, not the 1,367,096 of the default LSTM configuration);
+`transformer` and `msresnet` were also enlarged by HPO without scoring better, which is why the production rule asks
+for the lightest *tied* model rather than the best one.
+
+### Ranking and production pick (`outputs/logs/test/ranking.md`, `production_pick.json`)
+
+All 19 scored models on the same Test A split, with a bootstrap 95 % CI over classes for the gap to the best:
+`tempcnn_A_hpo` leads, and the six models of `src/` all beat every Random Forest variant and every light model of the
+reproductions. Two repository runs are statistically tied with the best - `tempcnn_A_hpo` itself and
+`inceptiontime_A_hpo` (gap 0.0073, CI [-0.004, +0.021] includes zero) - so the lightest-tied rule picks
+**`inceptiontime_A_hpo`** for production: 158,050 against 649,762 parameters at a 0.0073 macro F1 cost.
+
+Test B (leave one area out) of the picked run: mean macro F1 0.3329, mean OA 0.6006, per area 0.1272 (area 8) to
+0.5793 (area 5) - the same order of magnitude as every earlier reproduction, and a direct consequence of the regional
+crop distribution. Test A decides; Test B is context.
+
+**Not done yet:** the production fit (`train final --from-run inceptiontime_A_hpo`, running) and the self-tested
+package with the cropland gate. Test B is so far only computed for the picked run.
 
 ## Repository layout
 

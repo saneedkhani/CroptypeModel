@@ -1,0 +1,26 @@
+{
+ "rule": "lightest_tied",
+ "best_overall": "tempcnn_A_hpo",
+ "production_run": "inceptiontime_A_hpo",
+ "reason": "fewest parameters among the 2 repository run(s) tied with the best model (tempcnn_A_hpo)",
+ "production": {
+  "rank": 2,
+  "name": "inceptiontime_A_hpo",
+  "source": "this repository",
+  "model": "inceptiontime",
+  "parameters": 158050.0,
+  "macro_F1": 0.6912104893708824,
+  "OA": 0.851825,
+  "kappa": 0.8372113250218629,
+  "weighted_F1": 0.8608127271243854,
+  "testB_mean_macro_F1": 0.33292783510867463,
+  "testB_worst_area": 0.12724072145651,
+  "testB_areas": 8.0,
+  "predict_s_400k": 1.19,
+  "packable": true,
+  "gap_to_best": 0.0073,
+  "gap_CI95": "[-0.004, +0.021]",
+  "tied_with_best": true
+ },
+ "created": "2026-11-30T16:48:54"
+}

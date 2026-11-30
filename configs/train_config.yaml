@@ -1,0 +1,90 @@
+# GeoCrop crop-type training - base configuration (all defaults).
+# Runtime files (train_10gb.yaml, train_20gb.yaml) inherit from this file and change ONLY memory / speed settings,
+# never hyperparameters, so results do not depend on the machine.
+# Precedence when training:  this file  <-  runtime file  <-  models.<name>  <-  HPO best params  <-  --set key=value
+
+seed: 42
+
+# ------------------------------------------------------------------------------------------------ data and splits
+# Identical to the earlier Kaggle / Colab / local final tests (configs/reference_testA.json). Changing any value here
+# makes processing2.py fail its reference check: results are then no longer comparable with earlier runs.
+data:
+  min_class_px: 2000          # a CDL crop with >= this many cropland pixels is its own class, the rest -> "Other crops"
+  split: [0.7, 0.1, 0.2]      # Test A: share of each area's pixels in train / val / test blocks (256 x 256 px blocks)
+  train_cap: 10000            # Test A train: max pixels per class
+  val_cap: 2000               # validation: max pixels per class (all splits)
+  test_cap: 400000            # Test A test: total pixels
+  loao_min_areas: 3           # Test B classes: crops with >= loao_min_px_area pixels in >= loao_min_areas areas
+  loao_min_px_area: 1000
+  loao_train_cap: 4000        # Test B train: max pixels per class
+  loao_test_cap: 100000       # Test B test: pixels of the held-out area
+  final_cap: 20000            # production fit: max pixels per class from all train + test blocks
+  normalise: true             # per-band mean / std of the TRAINING split only (stored in every checkpoint)
+
+# ------------------------------------------------------------------------------------------------ training defaults
+train:
+  epochs: 100                 # maximum epochs (early stopping below)
+  patience: 15                # stop after this many epochs without a better validation macro F1
+  min_delta: 0.0              # improvement needed to count as better
+  batch_size: 512
+  augment_jitter: 0.0         # Gaussian noise on the normalised input (sigma); clipped at 5 sigma
+  grad_clip: 1.0              # max gradient norm (0 = off)
+
+optim:
+  name: adamw                 # adamw | adam
+  lr: 0.001
+  weight_decay: 0.0001
+
+scheduler:
+  name: cosine                # none | cosine | plateau   (stepped once per epoch)
+  warmup_epochs: 2            # cosine: linear warm-up epochs
+  min_lr_ratio: 0.01          # cosine: final lr = lr * min_lr_ratio
+  plateau_factor: 0.5         # plateau: lr factor when validation macro F1 stops improving
+  plateau_patience: 4
+
+loss:
+  name: ce                    # ce (cross-entropy) | focal
+  label_smoothing: 0.0        # ce only
+  focal_gamma: 1.0            # focal only
+  class_weight: none          # none | balanced (inverse class frequency of the training split)
+
+# ------------------------------------------------------------------------------------------------ runtime (CPU defaults)
+runtime:
+  device: auto                # auto = CUDA if available, else CPU | cpu | cuda | cuda:1
+  amp: false                  # mixed precision on CUDA (off by default: the models are small, results stay exact)
+  amp_dtype: bf16             # bf16 | fp16 (fp16 uses a GradScaler)
+  eval_batch_size: 4096
+  data_on_gpu: true           # keep the training arrays on the GPU (they are < 200 MB)
+  num_threads: 0              # 0 = PyTorch default
+  cudnn_benchmark: true
+  allow_tf32: true
+
+checkpoint:
+  save_epoch_weights: true    # outputs/model/<run>/checkpoints/epoch_trained_XXX.pt after every epoch
+  keep_epoch_weights: all     # all | N (keep the last N epoch files + the best one)
+
+# ------------------------------------------------------------------------------------------------ models
+# Architecture defaults and starting hyperparameters. Sources: BreizhCrops (Russwurm et al. 2019) model defaults and
+# its evaluate.py learning rate / weight decay (the values used in the earlier Kaggle final test), L-TAE (Garnot &
+# Landrieu 2020) smallest configuration and training recipe. Architectures are re-implemented in src/code/models.py.
+models:
+  tempcnn:
+    model: {hidden_dims: 128, kernel_size: 7, dropout: 0.18203942949809093}
+    optim: {lr: 0.00023892874563871753, weight_decay: 0.00005181869707846283}
+  msresnet:
+    model: {hidden_dims: 32, kernel_sizes: [3, 5, 7], blocks_per_stage: 1, dropout: 0.0}
+    optim: {lr: 0.0006271686393146093, weight_decay: 0.000004750234747127917}
+  lstm:
+    model: {hidden_dims: 128, num_layers: 4, dropout: 0.5713020228087161, bidirectional: true, cell: lstm}
+    optim: {lr: 0.009880117756170353, weight_decay: 0.0000005256755602421856}
+  transformer:
+    model: {d_model: 64, n_head: 2, n_layers: 5, dim_ff: 128, dropout: 0.017998950510888446}
+    optim: {lr: 0.00017369201853408445, weight_decay: 0.0000035156458637523697}
+  inceptiontime:
+    model: {hidden_dims: 128, depth: 6, kernel_sizes: [7, 5, 3]}
+    optim: {lr: 0.0005930998594456241, weight_decay: 0.000018660112778851542}
+  ltae:
+    model: {embed_dims: [32, 64], d_model: 128, n_head: 8, d_k: 8, dropout: 0.2, decoder_dims: [64, 32]}
+    optim: {name: adam, lr: 0.001, weight_decay: 0.0}
+    train: {batch_size: 128, augment_jitter: 0.01}
+    loss: {name: focal, focal_gamma: 1.0}

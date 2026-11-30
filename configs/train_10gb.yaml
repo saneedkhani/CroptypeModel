@@ -1,0 +1,15 @@
+# Runtime settings for a GPU with ~10 GB VRAM (~9 GB usable). Chosen automatically when the GPU has 6-16 GB.
+# Only memory / speed settings - hyperparameters come from train_config.yaml, so results match the 20 GB machine.
+inherits: train_config.yaml
+
+runtime:
+  device: auto
+  amp: false
+  eval_batch_size: 16384
+  data_on_gpu: true
+  cudnn_benchmark: true
+  allow_tf32: true
+
+# Largest training batch the HPO may choose on this GPU (heaviest model: InceptionTime 128 channels x 7 steps).
+hpo_limits:
+  max_batch_size: 2048

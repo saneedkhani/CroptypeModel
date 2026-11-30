@@ -1,0 +1,75 @@
+# Hyperparameter optimisation (src/code/hpo.py): Optuna TPE, one persistent SQLite study per model.
+# Objective: best validation macro F1 on the Test A validation split (the Test A TEST split is never used by HPO).
+# Studies resume automatically; `--fresh` keeps the old database as <study>.db.bak-<time> and starts a new one.
+# Number format: write floats as 1.0e-4 (with a dot and a signed exponent) so YAML reads them as numbers.
+
+study:
+  version: v1                 # part of the study name (<model>_testA_v1); change it to start an independent study
+  direction: maximize
+  sampler: tpe
+  seed: 42
+  n_startup_trials: 10        # random trials before TPE takes over
+  multivariate: true
+  heartbeat_seconds: 60       # a trial without heartbeat for grace_seconds (crash / kill) is marked failed and retried once
+  grace_seconds: 180
+
+pruner:
+  name: median                # median | none
+  n_startup_trials: 5         # no pruning before this many trials have finished
+  n_warmup_steps: 5           # no pruning in the first epochs of a trial
+
+budget:                       # per model; a study runs until it has n_trials finished (complete + pruned) trials
+  n_trials: 40
+  timeout_hours: 4.0          # per call of `hpo.py run`; a later call continues the same study
+  epochs: 30                  # max epochs per trial
+  patience: 8                 # early stopping inside a trial
+
+budget_overrides:             # heavier models: fewer trials
+  msresnet: {n_trials: 30}
+  inceptiontime: {n_trials: 25}
+  transformer: {n_trials: 30}
+
+smoke:                        # `hpo.py run --smoke`: separate study (<model>_smoke), tiny real subset
+  n_trials: 3
+  epochs: 2
+  per_class_train: 100
+  per_class_val: 30
+
+# Search spaces. Keys are dotted config keys (see train_config.yaml). Types: float (low, high, log), int (low, high),
+# categorical (choices: numbers / strings / booleans). `common` applies to every model; model sections add or replace.
+search_space:
+  common:
+    optim.lr: {type: float, low: 1.0e-4, high: 1.0e-2, log: true}
+    optim.weight_decay: {type: float, low: 1.0e-7, high: 1.0e-2, log: true}
+    train.batch_size: {type: categorical, choices: [128, 256, 512, 1024]}
+    train.augment_jitter: {type: categorical, choices: [0.0, 0.01, 0.03]}
+    loss.label_smoothing: {type: float, low: 0.0, high: 0.1}
+    scheduler.name: {type: categorical, choices: [none, cosine]}
+  tempcnn:
+    model.hidden_dims: {type: categorical, choices: [32, 64, 128, 256]}
+    model.kernel_size: {type: categorical, choices: [3, 5, 7]}
+    model.dropout: {type: float, low: 0.0, high: 0.6}
+  msresnet:
+    model.hidden_dims: {type: categorical, choices: [16, 32, 64]}
+    model.blocks_per_stage: {type: int, low: 1, high: 2}
+    model.dropout: {type: float, low: 0.0, high: 0.5}
+  lstm:
+    model.hidden_dims: {type: categorical, choices: [64, 128, 256]}
+    model.num_layers: {type: int, low: 1, high: 4}
+    model.dropout: {type: float, low: 0.0, high: 0.6}
+    model.bidirectional: {type: categorical, choices: [true, false]}
+    model.cell: {type: categorical, choices: [lstm, gru]}
+  transformer:
+    model.d_model: {type: categorical, choices: [32, 64, 128]}
+    model.n_head: {type: categorical, choices: [2, 4, 8]}
+    model.n_layers: {type: int, low: 1, high: 6}
+    model.dim_ff: {type: categorical, choices: [64, 128, 256]}
+    model.dropout: {type: float, low: 0.0, high: 0.3}
+  inceptiontime:
+    model.hidden_dims: {type: categorical, choices: [32, 64, 128]}
+    model.depth: {type: categorical, choices: [3, 6]}
+  ltae:
+    model.n_head: {type: categorical, choices: [4, 8, 16]}
+    model.d_k: {type: categorical, choices: [4, 8, 16]}
+    model.dropout: {type: float, low: 0.0, high: 0.4}
+    loss.name: {type: categorical, choices: [ce, focal]}

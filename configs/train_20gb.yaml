@@ -1,0 +1,14 @@
+# Runtime settings for a GPU with ~20 GB VRAM (~19 GB usable, e.g. NVIDIA RTX 4000 Ada). Chosen automatically when the
+# GPU has >= 16 GB. Only memory / speed settings - hyperparameters come from train_config.yaml.
+inherits: train_config.yaml
+
+runtime:
+  device: auto
+  amp: false
+  eval_batch_size: 32768
+  data_on_gpu: true
+  cudnn_benchmark: true
+  allow_tf32: true
+
+hpo_limits:
+  max_batch_size: 4096

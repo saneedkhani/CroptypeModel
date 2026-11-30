@@ -1,0 +1,56 @@
+{
+ "best_model": "L2 PSE+L-TAE 9k",
+ "paper": "L2 L-TAE",
+ "testA": {
+  "macro_F1": 0.6732382912378618,
+  "OA": 0.84385,
+  "kappa": 0.8285087287939543,
+  "weighted_F1": 0.8542991606863273
+ },
+ "testB_mean_macro_F1": 0.31980377999133003,
+ "second": {
+  "model": "L1 CropHarvest LSTM",
+  "macro_F1": 0.6707672258869815
+ },
+ "classes_testA": [
+  "Soybeans",
+  "Corn",
+  "Winter Wheat",
+  "Canola",
+  "Cotton",
+  "Spring Wheat",
+  "Almonds",
+  "Alfalfa",
+  "Durum Wheat",
+  "Fallow/Idle Cropland",
+  "Rye",
+  "Rice",
+  "Other Hay/Non Alfalfa",
+  "Potatoes",
+  "Peas",
+  "Pistachios",
+  "Tomatoes",
+  "Lentils",
+  "Dbl Crop WinWht/Corn",
+  "Sweet Corn",
+  "Dry Beans",
+  "Apples",
+  "Grapes",
+  "Barley",
+  "Peanuts",
+  "Oats",
+  "Sunflower",
+  "Dbl Crop WinWht/Soybeans",
+  "Sod/Grass Seed",
+  "Triticale",
+  "Dbl Crop Oats/Corn",
+  "Onions",
+  "Chick Peas",
+  "Other crops"
+ ],
+ "hours": 3.5455199983384875,
+ "versions": {
+  "torch": "2.11.0+cpu",
+  "python": "3.13.18"
+ }
+}

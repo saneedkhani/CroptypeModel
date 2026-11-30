@@ -1,0 +1,22 @@
+{
+ "model": "inceptiontime",
+ "study": "inceptiontime_testA_v1",
+ "best_trial": 18,
+ "best_value": 0.7030913557915456,
+ "metric": "val_macro_F1 (Test A validation)",
+ "params": {
+  "optim.lr": 0.006936172435591568,
+  "optim.weight_decay": 0.00011286732247244107,
+  "train.batch_size": 1024,
+  "train.augment_jitter": 0.01,
+  "loss.label_smoothing": 0.07173030231358019,
+  "scheduler.name": "none",
+  "model.hidden_dims": 128,
+  "model.depth": 6
+ },
+ "best_epoch": 8,
+ "n_params": 158050,
+ "finished_trials": 25,
+ "complete_trials": 11,
+ "created": "2026-11-30T15:01:31"
+}

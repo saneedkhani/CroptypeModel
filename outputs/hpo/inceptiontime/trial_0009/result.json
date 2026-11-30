@@ -1,0 +1,21 @@
+{
+ "trial": 9,
+ "state": "complete",
+ "value": 0.7021381541598162,
+ "reason": null,
+ "params": {
+  "optim.lr": 0.0006526161034459838,
+  "optim.weight_decay": 0.0013951861424560167,
+  "train.batch_size": 128,
+  "train.augment_jitter": 0.0,
+  "loss.label_smoothing": 0.031109721172394855,
+  "scheduler.name": "none",
+  "model.hidden_dims": 128,
+  "model.depth": 6
+ },
+ "best_epoch": 9,
+ "epochs_run": 17,
+ "n_params": 158050,
+ "minutes": 1.93,
+ "finished": "2026-11-30T14:52:36"
+}

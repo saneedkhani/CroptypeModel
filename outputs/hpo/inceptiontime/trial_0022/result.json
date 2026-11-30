@@ -1,0 +1,21 @@
+{
+ "trial": 22,
+ "state": "pruned",
+ "value": null,
+ "reason": "pruned at epoch 8 (val macro F1 0.6950)",
+ "params": {
+  "optim.lr": 0.006681627054303773,
+  "optim.weight_decay": 0.0006762979983310833,
+  "train.batch_size": 128,
+  "train.augment_jitter": 0.0,
+  "loss.label_smoothing": 0.06815553198179852,
+  "scheduler.name": "none",
+  "model.hidden_dims": 128,
+  "model.depth": 6
+ },
+ "best_epoch": null,
+ "epochs_run": null,
+ "n_params": null,
+ "minutes": 0.92,
+ "finished": "2026-11-30T15:00:48"
+}

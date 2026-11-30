@@ -1,0 +1,14 @@
+{
+ "trial": 23,
+ "params": {
+  "optim.lr": 0.004382082964510307,
+  "optim.weight_decay": 0.00021655226199428297,
+  "train.batch_size": 1024,
+  "train.augment_jitter": 0.01,
+  "loss.label_smoothing": 0.08407460370772699,
+  "scheduler.name": "none",
+  "model.hidden_dims": 64,
+  "model.depth": 6
+ },
+ "started": "2026-11-30T15:00:49"
+}

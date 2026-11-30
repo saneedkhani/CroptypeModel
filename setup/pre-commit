@@ -1,0 +1,4 @@
+#!/bin/sh
+# Git pre-commit hook for this repository (optional). Install: cp setup/pre-commit .git/hooks/pre-commit
+# Blocks commits with files > 50 MB, local-only data/model files, secrets or Git LFS rules.
+python setup/check_staged_sizes.py || exit 1

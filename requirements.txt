@@ -1,0 +1,17 @@
+# Python packages for training, HPO, testing, inference and the demo app (Python 3.10-3.13, 3.12 recommended).
+# PyTorch is NOT listed here: setup/setup_env.sh (or .ps1) installs the CUDA build that matches the NVIDIA driver.
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+scikit-learn>=1.4
+scipy>=1.11
+optuna>=3.6,<6
+PyYAML>=6.0
+psutil>=5.9
+matplotlib>=3.8
+tqdm>=4.66
+joblib>=1.3
+rasterio>=1.3
+streamlit>=1.50
+kaggle>=1.7
+pytest>=8.0

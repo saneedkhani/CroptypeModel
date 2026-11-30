@@ -88,8 +88,15 @@ Test B (leave one area out) of the picked run: mean macro F1 0.3329, mean OA 0.6
 0.5793 (area 5) - the same order of magnitude as every earlier reproduction, and a direct consequence of the regional
 crop distribution. Test A decides; Test B is context.
 
-**Not done yet:** the production fit (`train final --from-run inceptiontime_A_hpo`, running) and the self-tested
-package with the cropland gate. Test B is so far only computed for the picked run.
+### Production package (`outputs/model/production/croptype_model_manifest.json`)
+
+`train final --from-run inceptiontime_A_hpo` refitted the picked model on the production split (46 epochs, early
+stopping, epoch 20 exported, validation macro F1 0.6983) and the package was built and self-tested on 2026-11-30
+16:51: 2,000 pixels through the packaged predictor against the repository predictor, maximum absolute probability
+difference 7.75e-7, identical class for every pixel, cropland gate correct.
+
+The whole chain of the diagram above has therefore run once on the GPU. What is **not** done: Test B for the other
+five runs (only the picked run has it), and handing the package to the `geocrop` Django app.
 
 ## Repository layout
 

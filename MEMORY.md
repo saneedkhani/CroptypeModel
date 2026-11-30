@@ -97,14 +97,17 @@ QUANT 0.6583, ELECTS 0.6521, Hydra 0.5219. TempCNN and L-TAE 9k are tied with MS
 
 ## Pending
 
-1. Finish the GPU run: the production fit (`train final --from-run inceptiontime_A_hpo`, running at 16:50) and the
-   self-tested package. All six models, the ranking, the pick and Test B of the picked run are done (above).
-   Test B of the other five runs was not computed; add it if the pick is ever questioned.
+1. Test B of the other five runs was not computed; add it if the pick is ever questioned. The GPU pipeline itself is
+   finished: six models, ranking, pick, Test B of the picked run, production fit and self-tested package
+   (2026-11-30 16:51).
 2. Add the Colab final-test results (`colab_final_results.zip` on Google Drive, run 2026-11-29/30) to
    `outputs/logs/reproduction/` when available - it trains InceptionTime, OmniScaleCNN, LSTM, StarRNN, Transformer,
    DuPLO, Presto and the CONUS Transformer on the same splits.
 3. Optional reruns: light final test with the GRU 15k / TempCNN 14k fix; the light paper notebooks (never run).
-4. Hand the production package to the web app (`geocrop` Django project) together with the cropland package.
+4. Hand the production package to the web app (`geocrop` Django project) together with the cropland package. The
+   package is built and self-tested: `outputs/model/production/croptype_model.zip` (local, 1.2 MB, sha256 in
+   `croptype_model_manifest.json`), InceptionTime from `final_inceptiontime_A_hpo`, epoch 20. Interface: 77 values
+   per pixel (7 months x 11 bands, month-major, reflectance 0-1) -> CDL code, 9999 other crops, 0 gated out.
 
 ## History
 
@@ -116,3 +119,5 @@ QUANT 0.6583, ELECTS 0.6521, Hydra 0.5219. TempCNN and L-TAE 9k are tied with MS
 * 2026-11-30 (GPU PC, 13:50-16:20): data inspected (1,821,669 cropland pixels, matches the reference), then HPO ->
   train -> validate -> Test A for all six models (13:50-16:47), then Test B of the picked run, the ranking over 19
   models and the production pick (16:48): best TempCNN 0.6986, picked InceptionTime 0.6912 by the lightest-tied rule.
+  16:48-16:51: production fit of the pick and the self-tested package (max probability difference to the repository
+  predictor 7.75e-7). First complete end-to-end GPU run of the repository.

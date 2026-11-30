@@ -1,0 +1,17 @@
+{
+ "trial": 13,
+ "params": {
+  "optim.lr": 0.00032814440303241836,
+  "optim.weight_decay": 8.303269540440564e-05,
+  "train.batch_size": 128,
+  "train.augment_jitter": 0.01,
+  "loss.label_smoothing": 0.03523147857868894,
+  "scheduler.name": "cosine",
+  "model.d_model": 32,
+  "model.n_head": 8,
+  "model.n_layers": 1,
+  "model.dim_ff": 128,
+  "model.dropout": 0.10187949005632059
+ },
+ "started": "2026-11-30T15:19:49"
+}

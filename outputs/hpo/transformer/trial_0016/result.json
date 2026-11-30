@@ -1,0 +1,24 @@
+{
+ "trial": 16,
+ "state": "pruned",
+ "value": null,
+ "reason": "pruned at epoch 5 (val macro F1 0.6624)",
+ "params": {
+  "optim.lr": 0.0005621587538756883,
+  "optim.weight_decay": 0.0041398320987574115,
+  "train.batch_size": 128,
+  "train.augment_jitter": 0.03,
+  "loss.label_smoothing": 0.08312909388319725,
+  "scheduler.name": "cosine",
+  "model.d_model": 32,
+  "model.n_head": 8,
+  "model.n_layers": 6,
+  "model.dim_ff": 128,
+  "model.dropout": 0.17733374021386156
+ },
+ "best_epoch": null,
+ "epochs_run": null,
+ "n_params": null,
+ "minutes": 0.78,
+ "finished": "2026-11-30T15:22:11"
+}

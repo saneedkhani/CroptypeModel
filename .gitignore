@@ -28,6 +28,8 @@ src/data/processed/*
 !src/data/processed/README.md
 
 # ---- model files (training checkpoints, epoch weights, exports, packages)
+# !outputs/model/production/
+# !outputs/model/production/**/
 outputs/model/**/*.pt
 outputs/model/**/*.pth
 outputs/model/**/*.tmp
@@ -57,7 +59,7 @@ outputs/logs/setup/env_report_*.json
 # ---- rasters and archives
 *.tif
 *.tiff
-*.zip
+# *.zip
 
 # ---- local copy of the Kaggle dataset (archive.zip and the folder it unpacks to: ~1.6 GB of
 # parquet / GeoTIFF / info JSON). Downloaded by setup/download_data.sh, never committed.

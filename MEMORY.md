@@ -39,7 +39,8 @@ move superseded facts to "History" instead of deleting them.
 
 | Run (2026-11-30) | Parameters | Validation macro F1 | Test A macro F1 | Earlier Kaggle score |
 |---|---|---|---|---|
-| `inceptiontime_A_hpo` | 158,050 | 0.6958 (epoch 12) | **0.6912** | never finished |
+| `tempcnn_A_hpo` | 649,762 | 0.7099 (epoch 13) | **0.6986** | 0.6835 |
+| `inceptiontime_A_hpo` | 158,050 | 0.6958 (epoch 12) | 0.6912 | never finished |
 | `transformer_A_hpo` | 422,114 | 0.7005 (epoch 21) | 0.6877 | never finished |
 | `msresnet_A_hpo` | 2,127,842 | 0.6921 (epoch 8) | 0.6831 | 0.6865 |
 | `ltae_A_hpo` | 40,066 | 0.7033 (epoch 8) | 0.6767 | 0.6732 |
@@ -47,8 +48,9 @@ move superseded facts to "History" instead of deleting them.
 Observations to keep in mind: every run hit early stopping (patience 15) after 23-36 of 100 epochs, so the budget is
 not the limit; HPO prefers larger architectures than the defaults (Transformer 422k vs 171k, MS-ResNet 2.1M vs 542k)
 without a better score, which strengthens the "lightest statistically tied model" rule; validation macro F1 is about
-0.01-0.03 above Test A for every model; L-TAE predicts 1.05 M pixels/s against 160 k for MS-ResNet.
-`tempcnn` HPO was still running and `lstm` had not started when this was written.
+0.01-0.03 above Test A for every model; L-TAE predicts 1.05 M pixels/s against 160 k for MS-ResNet. TempCNN leads on
+Test A (0.6986) at 855 k pixels/s, so the production pick will probably be decided between TempCNN and InceptionTime
+by the bootstrap tie test, not by the raw ranking. `lstm` HPO was still running when this was written.
 
 ## Results of the earlier Kaggle runs (Test A macro F1, same splits)
 
@@ -83,8 +85,8 @@ QUANT 0.6583, ELECTS 0.6521, Hydra 0.5219. TempCNN and L-TAE 9k are tied with MS
 
 ## Pending
 
-1. Finish the GPU run: `tempcnn` (HPO was running on 2026-11-30 16:20) and `lstm`, then Test B (leave one area
-   out), the ranking with bootstrap ties, the production fit and the package. Four of six models are done (above).
+1. Finish the GPU run: `lstm` (HPO was running on 2026-11-30 16:31), then Test B (leave one area out), the ranking
+   with bootstrap ties, the production fit and the package. Five of six models are done (above).
 2. Add the Colab final-test results (`colab_final_results.zip` on Google Drive, run 2026-11-29/30) to
    `outputs/logs/reproduction/` when available - it trains InceptionTime, OmniScaleCNN, LSTM, StarRNN, Transformer,
    DuPLO, Presto and the CONUS Transformer on the same splits.
@@ -99,4 +101,5 @@ QUANT 0.6583, ELECTS 0.6521, Hydra 0.5219. TempCNN and L-TAE 9k are tied with MS
 * 2026-11-30: this repository: own pipeline with HPO, exact resume, validation exports, Test A / B, ranking, package.
   Verified on the laptop CPU with the real data (see README.md "Status").
 * 2026-11-30 (GPU PC, 13:50-16:20): data inspected (1,821,669 cropland pixels, matches the reference), then HPO ->
-  train -> validate -> Test A for `ltae`, `inceptiontime`, `transformer` and `msresnet`; `tempcnn` HPO started.
+  train -> validate -> Test A for `ltae`, `inceptiontime`, `transformer`, `msresnet` and `tempcnn`; `lstm` HPO
+  started at 16:25. TempCNN is the best so far at 0.6986 Test A macro F1.

@@ -1,0 +1,34 @@
+{
+ "state": "completed",
+ "model": "transformer",
+ "epoch": 36,
+ "epochs_planned": 100,
+ "patience": 15,
+ "best_epoch": 21,
+ "best_val_macro_f1": 0.70048,
+ "bad_epochs": 15,
+ "n_params": 422114,
+ "training_hash": "c1dad3baccfeaf19",
+ "device": "cuda",
+ "sessions": [
+  {
+   "time": "2026-11-30T15:37:17",
+   "mode": "started",
+   "from_epoch": 1,
+   "device": "cuda"
+  }
+ ],
+ "meta": {
+  "params_source": "hpo",
+  "cli": [
+   "train",
+   "--model",
+   "transformer",
+   "--from-hpo"
+  ],
+  "run": "transformer_A_hpo",
+  "split": "A"
+ },
+ "updated": "2026-11-30T15:42:12",
+ "stop_reason": "early_stopping"
+}

@@ -1,0 +1,32 @@
+{
+ "run": "transformer_A_hpo",
+ "model": "transformer",
+ "n_params": 422114,
+ "best_epoch": 21,
+ "export": "epoch_validated_021.pt",
+ "frozen": false,
+ "export_sha256": "392ae7db36e97341a1792a1402133bfb2d8dc4ad5fb7dd536697ffc560c9edff",
+ "smoke": false,
+ "test": "A",
+ "test_pixels": 400000,
+ "classes": 34,
+ "metrics": {
+  "macro_F1": 0.6877338015039018,
+  "OA": 0.8465925,
+  "kappa": 0.8316356810248128,
+  "weighted_F1": 0.8571201579405577
+ },
+ "val_metrics": {
+  "macro_F1": 0.700523,
+  "OA": 0.777668,
+  "kappa": 0.768872,
+  "weighted_F1": 0.77448,
+  "val_loss": 0.847808
+ },
+ "predict_seconds": 1.36,
+ "pixels_per_second": 294604,
+ "device": "cuda",
+ "mean_confidence": 0.8574234247207642,
+ "share_confidence_below_0_5": 0.0814625,
+ "created": "2026-11-30T15:42:24"
+}

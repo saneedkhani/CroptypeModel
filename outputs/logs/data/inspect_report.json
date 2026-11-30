@@ -1,0 +1,468 @@
+{
+ "time": "2026-11-30T13:50:38",
+ "raw_dir": "/home/fastlab/CroptypeModel/src/data/raw",
+ "areas": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "files": [
+  {
+   "area": 1,
+   "file": "/home/fastlab/CroptypeModel/src/data/raw/geocrop_2022_area1/train_aoi1.parquet",
+   "size_mb": 57.75,
+   "errors": [],
+   "warnings": [],
+   "rows": 300000,
+   "n_columns": 85,
+   "missing_columns": [],
+   "extra_columns": [],
+   "dtypes": {
+    "aoi": "int8",
+    "row": "int32",
+    "col": "int32",
+    "lon": "double",
+    "lat": "double",
+    "block_id": "int32",
+    "cdl_code": "int16",
+    "label": "int8"
+   },
+   "feature_dtypes": [
+    "float"
+   ],
+   "null_values": {},
+   "nonfinite_feature_values": 0,
+   "duplicate_pixels": 0,
+   "aoi_values": [
+    1
+   ],
+   "label_values": [
+    0,
+    1
+   ],
+   "cropland_pixels": 178678,
+   "cdl_codes_cropland": 46,
+   "blocks": 26,
+   "blocks_cropland": 26,
+   "lon_range": [
+    -119.86429775979715,
+    -119.42347103157867
+   ],
+   "lat_range": [
+    46.96626982097362,
+    47.23544075071359
+   ],
+   "reflectance_range": [
+    9.999999747378752e-05,
+    1.0099999904632568
+   ],
+   "ndvi_range": [
+    -0.993537187576294,
+    0.9996311068534851
+   ],
+   "sha256": "8974b95f7f324728b180802cda5b0ca8ac37b60e6833e5d434f8474e9c916b03",
+   "seconds": 0.1
+  },
+  {
+   "area": 2,
+   "file": "/home/fastlab/CroptypeModel/src/data/raw/geocrop_2022_area2/train_aoi2.parquet",
+   "size_mb": 55.18,
+   "errors": [],
+   "warnings": [],
+   "rows": 300000,
+   "n_columns": 85,
+   "missing_columns": [],
+   "extra_columns": [],
+   "dtypes": {
+    "aoi": "int8",
+    "row": "int32",
+    "col": "int32",
+    "lon": "double",
+    "lat": "double",
+    "block_id": "int32",
+    "cdl_code": "int16",
+    "label": "int8"
+   },
+   "feature_dtypes": [
+    "float"
+   ],
+   "null_values": {},
+   "nonfinite_feature_values": 0,
+   "duplicate_pixels": 0,
+   "aoi_values": [
+    2
+   ],
+   "label_values": [
+    0,
+    1
+   ],
+   "cropland_pixels": 248335,
+   "cdl_codes_cropland": 23,
+   "blocks": 20,
+   "blocks_cropland": 20,
+   "lon_range": [
+    -98.60159492139586,
+    -98.1001613371422
+   ],
+   "lat_range": [
+    48.482646540886876,
+    48.73470145285473
+   ],
+   "reflectance_range": [
+    9.999999747378752e-05,
+    0.8517000079154968
+   ],
+   "ndvi_range": [
+    -0.9842981100082397,
+    0.9587575793266296
+   ],
+   "sha256": "a139057799e58611f08579b3ad404eef74222c5306d631841475a333aa426597",
+   "seconds": 0.1
+  },
+  {
+   "area": 3,
+   "file": "/home/fastlab/CroptypeModel/src/data/raw/geocrop_2022_area3/train_aoi3.parquet",
+   "size_mb": 55.37,
+   "errors": [],
+   "warnings": [],
+   "rows": 300000,
+   "n_columns": 85,
+   "missing_columns": [],
+   "extra_columns": [],
+   "dtypes": {
+    "aoi": "int8",
+    "row": "int32",
+    "col": "int32",
+    "lon": "double",
+    "lat": "double",
+    "block_id": "int32",
+    "cdl_code": "int16",
+    "label": "int8"
+   },
+   "feature_dtypes": [
+    "float"
+   ],
+   "null_values": {},
+   "nonfinite_feature_values": 0,
+   "duplicate_pixels": 0,
+   "aoi_values": [
+    3
+   ],
+   "label_values": [
+    0,
+    1
+   ],
+   "cropland_pixels": 237859,
+   "cdl_codes_cropland": 10,
+   "blocks": 21,
+   "blocks_cropland": 21,
+   "lon_range": [
+    -93.44971984801516,
+    -92.9886091693799
+   ],
+   "lat_range": [
+    42.13278462210745,
+    42.37125044900708
+   ],
+   "reflectance_range": [
+    9.999999747378752e-05,
+    0.8409000039100647
+   ],
+   "ndvi_range": [
+    -0.9967528581619263,
+    0.9956448674201965
+   ],
+   "sha256": "d72675f29f7a8f9859576ed84fa55df24a91e658d165ebe2531b3c1149e45d62",
+   "seconds": 0.1
+  },
+  {
+   "area": 4,
+   "file": "/home/fastlab/CroptypeModel/src/data/raw/geocrop_2022_area4/train_aoi4.parquet",
+   "size_mb": 57.37,
+   "errors": [],
+   "warnings": [],
+   "rows": 300000,
+   "n_columns": 85,
+   "missing_columns": [],
+   "extra_columns": [],
+   "dtypes": {
+    "aoi": "int8",
+    "row": "int32",
+    "col": "int32",
+    "lon": "double",
+    "lat": "double",
+    "block_id": "int32",
+    "cdl_code": "int16",
+    "label": "int8"
+   },
+   "feature_dtypes": [
+    "float"
+   ],
+   "null_values": {},
+   "nonfinite_feature_values": 0,
+   "duplicate_pixels": 0,
+   "aoi_values": [
+    4
+   ],
+   "label_values": [
+    0,
+    1
+   ],
+   "cropland_pixels": 247637,
+   "cdl_codes_cropland": 58,
+   "blocks": 32,
+   "blocks_cropland": 32,
+   "lon_range": [
+    -120.75635551295308,
+    -120.2511798068579
+   ],
+   "lat_range": [
+    36.95970870025724,
+    37.21015020025361
+   ],
+   "reflectance_range": [
+    9.999999747378752e-05,
+    1.4620999097824097
+   ],
+   "ndvi_range": [
+    -0.992691159248352,
+    0.9996553659439087
+   ],
+   "sha256": "f32db057cd82ed1e97af38a207c84900d7b69876e47e0b9564e9f3dc1d04fe05",
+   "seconds": 0.1
+  },
+  {
+   "area": 5,
+   "file": "/home/fastlab/CroptypeModel/src/data/raw/geocrop_2022_area5/train_aoi5.parquet",
+   "size_mb": 52.67,
+   "errors": [],
+   "warnings": [],
+   "rows": 300000,
+   "n_columns": 85,
+   "missing_columns": [],
+   "extra_columns": [],
+   "dtypes": {
+    "aoi": "int8",
+    "row": "int32",
+    "col": "int32",
+    "lon": "double",
+    "lat": "double",
+    "block_id": "int32",
+    "cdl_code": "int16",
+    "label": "int8"
+   },
+   "feature_dtypes": [
+    "float"
+   ],
+   "null_values": {},
+   "nonfinite_feature_values": 0,
+   "duplicate_pixels": 0,
+   "aoi_values": [
+    5
+   ],
+   "label_values": [
+    0,
+    1
+   ],
+   "cropland_pixels": 262631,
+   "cdl_codes_cropland": 9,
+   "blocks": 12,
+   "blocks_cropland": 12,
+   "lon_range": [
+    -94.76426810779004,
+    -94.41973846660757
+   ],
+   "lat_range": [
+    42.65585683904055,
+    42.83739053915953
+   ],
+   "reflectance_range": [
+    0.004100000020116568,
+    1.024999976158142
+   ],
+   "ndvi_range": [
+    -0.532584011554718,
+    0.9509704113006592
+   ],
+   "sha256": "9bd359ac9e274a716228fa290c25d48ac19f587e5dd16fcfcdc603ddf4851528",
+   "seconds": 0.1
+  },
+  {
+   "area": 6,
+   "file": "/home/fastlab/CroptypeModel/src/data/raw/geocrop_2022_area6/train_aoi6.parquet",
+   "size_mb": 56.66,
+   "errors": [],
+   "warnings": [],
+   "rows": 300000,
+   "n_columns": 85,
+   "missing_columns": [],
+   "extra_columns": [],
+   "dtypes": {
+    "aoi": "int8",
+    "row": "int32",
+    "col": "int32",
+    "lon": "double",
+    "lat": "double",
+    "block_id": "int32",
+    "cdl_code": "int16",
+    "label": "int8"
+   },
+   "feature_dtypes": [
+    "float"
+   ],
+   "null_values": {},
+   "nonfinite_feature_values": 0,
+   "duplicate_pixels": 0,
+   "aoi_values": [
+    6
+   ],
+   "label_values": [
+    0,
+    1
+   ],
+   "cropland_pixels": 202757,
+   "cdl_codes_cropland": 27,
+   "blocks": 24,
+   "blocks_cropland": 24,
+   "lon_range": [
+    -103.81751725053661,
+    -103.30215411055349
+   ],
+   "lat_range": [
+    48.422067336713305,
+    48.66262774501647
+   ],
+   "reflectance_range": [
+    0.0,
+    0.9890999794006348
+   ],
+   "ndvi_range": [
+    -0.9835259318351746,
+    0.9999866485595703
+   ],
+   "sha256": "eb4acc85c2cf65dd678593b374aa29e1edadbe71cd8a0d6d0adb367013bdca78",
+   "seconds": 0.1
+  },
+  {
+   "area": 7,
+   "file": "/home/fastlab/CroptypeModel/src/data/raw/geocrop_2022_area7/train_aoi7.parquet",
+   "size_mb": 56.66,
+   "errors": [],
+   "warnings": [],
+   "rows": 300000,
+   "n_columns": 85,
+   "missing_columns": [],
+   "extra_columns": [],
+   "dtypes": {
+    "aoi": "int8",
+    "row": "int32",
+    "col": "int32",
+    "lon": "double",
+    "lat": "double",
+    "block_id": "int32",
+    "cdl_code": "int16",
+    "label": "int8"
+   },
+   "feature_dtypes": [
+    "float"
+   ],
+   "null_values": {},
+   "nonfinite_feature_values": 0,
+   "duplicate_pixels": 0,
+   "aoi_values": [
+    7
+   ],
+   "label_values": [
+    0,
+    1
+   ],
+   "cropland_pixels": 259982,
+   "cdl_codes_cropland": 16,
+   "blocks": 24,
+   "blocks_cropland": 24,
+   "lon_range": [
+    -90.31106878261681,
+    -89.85215658585555
+   ],
+   "lat_range": [
+    36.00410397557425,
+    36.24412182879061
+   ],
+   "reflectance_range": [
+    0.0022499999031424522,
+    1.0652499198913574
+   ],
+   "ndvi_range": [
+    -0.5173104405403137,
+    0.9600452184677124
+   ],
+   "sha256": "ea1ea6a93b31be73694a60d3a13299915a7869e5a07411c79b717ebd1101175c",
+   "seconds": 0.1
+  },
+  {
+   "area": 8,
+   "file": "/home/fastlab/CroptypeModel/src/data/raw/geocrop_2022_area8/train_aoi8.parquet",
+   "size_mb": 56.0,
+   "errors": [],
+   "warnings": [],
+   "rows": 300000,
+   "n_columns": 85,
+   "missing_columns": [],
+   "extra_columns": [],
+   "dtypes": {
+    "aoi": "int8",
+    "row": "int32",
+    "col": "int32",
+    "lon": "double",
+    "lat": "double",
+    "block_id": "int32",
+    "cdl_code": "int16",
+    "label": "int8"
+   },
+   "feature_dtypes": [
+    "float"
+   ],
+   "null_values": {},
+   "nonfinite_feature_values": 0,
+   "duplicate_pixels": 0,
+   "aoi_values": [
+    8
+   ],
+   "label_values": [
+    0,
+    1
+   ],
+   "cropland_pixels": 183790,
+   "cdl_codes_cropland": 28,
+   "blocks": 24,
+   "blocks_cropland": 24,
+   "lon_range": [
+    -98.28951708075758,
+    -97.85308395994468
+   ],
+   "lat_range": [
+    35.88568081359646,
+    36.127850559756496
+   ],
+   "reflectance_range": [
+    0.006599999964237213,
+    0.715499997138977
+   ],
+   "ndvi_range": [
+    -0.6689362525939941,
+    0.9391847252845764
+   ],
+   "sha256": "9a31e6735e9fa6c263a55bcca1cefd0bdbf1e13ce899b7f412168e28698b6080",
+   "seconds": 0.1
+  }
+ ],
+ "errors": [],
+ "warnings": [],
+ "total_cropland_pixels": 1821669,
+ "matches_reference_dataset": true
+}

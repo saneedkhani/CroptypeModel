@@ -1,0 +1,41 @@
+{
+ "run": "inceptiontime_A_hpo",
+ "area": 8,
+ "macro_F1": 0.12724072145651,
+ "OA": 0.23977,
+ "kappa": 0.057023475731195816,
+ "weighted_F1": 0.3108904633758465,
+ "n_train": 41721,
+ "n_test": 100000,
+ "classes_in_test": 10,
+ "best_epoch": 13,
+ "epochs_run": 28,
+ "fold_run": "inceptiontime_A_hpo__B8",
+ "created": "2026-11-30T16:48:52",
+ "per_class_f1": [
+  0.049249,
+  0.459707,
+  0.336744,
+  0.0,
+  0.0,
+  0.060171,
+  0.000243,
+  0.061897,
+  0.0,
+  0.014997,
+  0.289399
+ ],
+ "class_names": [
+  "Soybeans",
+  "Corn",
+  "Winter Wheat",
+  "Canola",
+  "Spring Wheat",
+  "Alfalfa",
+  "Fallow/Idle Cropland",
+  "Other Hay/Non Alfalfa",
+  "Peas",
+  "Triticale",
+  "Other crops"
+ ]
+}

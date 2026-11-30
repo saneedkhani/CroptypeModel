@@ -1,0 +1,17 @@
+{
+ "trial": 25,
+ "params": {
+  "optim.lr": 0.000631143515042165,
+  "optim.weight_decay": 2.9510407130035337e-07,
+  "train.batch_size": 256,
+  "train.augment_jitter": 0.01,
+  "loss.label_smoothing": 0.0747693072055439,
+  "scheduler.name": "none",
+  "model.hidden_dims": 128,
+  "model.num_layers": 1,
+  "model.dropout": 0.21274826936333288,
+  "model.bidirectional": true,
+  "model.cell": "gru"
+ },
+ "started": "2026-11-30T16:40:02"
+}

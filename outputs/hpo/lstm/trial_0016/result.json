@@ -1,0 +1,24 @@
+{
+ "trial": 16,
+ "state": "pruned",
+ "value": null,
+ "reason": "pruned at epoch 5 (val macro F1 0.6770)",
+ "params": {
+  "optim.lr": 0.0014732555457991011,
+  "optim.weight_decay": 1.2939865505568415e-05,
+  "train.batch_size": 512,
+  "train.augment_jitter": 0.01,
+  "loss.label_smoothing": 0.07049442901393829,
+  "scheduler.name": "none",
+  "model.hidden_dims": 128,
+  "model.num_layers": 1,
+  "model.dropout": 0.43475162327532757,
+  "model.bidirectional": true,
+  "model.cell": "lstm"
+ },
+ "best_epoch": null,
+ "epochs_run": null,
+ "n_params": null,
+ "minutes": 0.1,
+ "finished": "2026-11-30T16:37:22"
+}

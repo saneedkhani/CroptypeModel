@@ -35,19 +35,36 @@ move superseded facts to "History" instead of deleting them.
 | 2026-11-30 | normalisation per band from the training split; HPO on validation only; test used once per run | leakage safety |
 | 2026-11-30 | runtime config files (10 GB / 20 GB) change only memory settings | results must not depend on the machine |
 
-## Results so far (Test A macro F1, earlier Kaggle runs, same splits)
+## Results of `src/` on the GPU (Test A macro F1, 400,000 held-out pixels, 34 classes)
+
+| Run (2026-11-30) | Parameters | Validation macro F1 | Test A macro F1 | Earlier Kaggle score |
+|---|---|---|---|---|
+| `inceptiontime_A_hpo` | 158,050 | 0.6958 (epoch 12) | **0.6912** | never finished |
+| `transformer_A_hpo` | 422,114 | 0.7005 (epoch 21) | 0.6877 | never finished |
+| `msresnet_A_hpo` | 2,127,842 | 0.6921 (epoch 8) | 0.6831 | 0.6865 |
+| `ltae_A_hpo` | 40,066 | 0.7033 (epoch 8) | 0.6767 | 0.6732 |
+
+Observations to keep in mind: every run hit early stopping (patience 15) after 23-36 of 100 epochs, so the budget is
+not the limit; HPO prefers larger architectures than the defaults (Transformer 422k vs 171k, MS-ResNet 2.1M vs 542k)
+without a better score, which strengthens the "lightest statistically tied model" rule; validation macro F1 is about
+0.01-0.03 above Test A for every model; L-TAE predicts 1.05 M pixels/s against 160 k for MS-ResNet.
+`tempcnn` HPO was still running and `lstm` had not started when this was written.
+
+## Results of the earlier Kaggle runs (Test A macro F1, same splits)
 
 MS-ResNet 0.6865, TempCNN 0.6835, PSE + L-TAE 9k 0.6732, CropHarvest LSTM 0.6708, RF 0.6680, Extra Trees 0.6603,
 QUANT 0.6583, ELECTS 0.6521, Hydra 0.5219. TempCNN and L-TAE 9k are tied with MS-ResNet (bootstrap); Test B about
-0.3 for all. Details: `baselineReproduction/README.md`, `outputs/logs/reproduction/`. No GPU result of `src/` yet.
+0.3 for all. Details: `baselineReproduction/README.md`, `outputs/logs/reproduction/`.
 
 ## Environment facts
 
 * Development laptop (2026-11-30): Windows 10, 4 CPU cores, 7.9 GB RAM, **no GPU**, Python 3.12.7, PyTorch 2.12.1+cpu,
   Optuna 5.1.0; disks almost full (keep large files off it).
-* GPU PC: university machine, OS not known yet. The project's earlier remote GPU was an NVIDIA RTX 4000 Ada (~20 GB)
-  -> `configs/train_20gb.yaml` is chosen automatically for >= 16 GB. Record the real machine here after the first
-  `python setup/check_env.py --write`.
+* GPU PC (2026-11-30, `outputs/logs/setup/env_report.json`): university Linux machine (kernel 7.0.0-38-generic),
+  Python 3.12.3 in `.venv`, 20 physical cores, 31 GB RAM, one **NVIDIA RTX 4000 Ada Generation** (19.55 GB VRAM,
+  capability 8.9, bf16), PyTorch 2.11.0+cu128, cuDNN 9.19, Optuna 5.1.0 -> `configs/train_20gb.yaml` is chosen
+  automatically (>= 16 GB). **Only 4.6 GB of disk were free**: the Kaggle archive lives in the repository root
+  (`archive.zip` + `archive/`, both ignored since 2026-11-30) and large artifacts must be moved off this disk.
 * Kaggle sessions stop at 12 h and often had no GPU; that is why InceptionTime / OmniScaleCNN / Presto fine-tuning /
   CONUS Transformer were never finished there.
 
@@ -66,7 +83,8 @@ QUANT 0.6583, ELECTS 0.6521, Hydra 0.5219. TempCNN and L-TAE 9k are tied with MS
 
 ## Pending
 
-1. GPU run of `setup/run_pipeline.sh` (HPO + training of the six models, Test B, production package).
+1. Finish the GPU run: `tempcnn` (HPO was running on 2026-11-30 16:20) and `lstm`, then Test B (leave one area
+   out), the ranking with bootstrap ties, the production fit and the package. Four of six models are done (above).
 2. Add the Colab final-test results (`colab_final_results.zip` on Google Drive, run 2026-11-29/30) to
    `outputs/logs/reproduction/` when available - it trains InceptionTime, OmniScaleCNN, LSTM, StarRNN, Transformer,
    DuPLO, Presto and the CONUS Transformer on the same splits.
@@ -80,3 +98,5 @@ QUANT 0.6583, ELECTS 0.6521, Hydra 0.5219. TempCNN and L-TAE 9k are tied with MS
 * 2026-11-29: light-model search (`3_Croptype_Light`, 4 papers) and light final test; Colab and local final notebooks.
 * 2026-11-30: this repository: own pipeline with HPO, exact resume, validation exports, Test A / B, ranking, package.
   Verified on the laptop CPU with the real data (see README.md "Status").
+* 2026-11-30 (GPU PC, 13:50-16:20): data inspected (1,821,669 cropland pixels, matches the reference), then HPO ->
+  train -> validate -> Test A for `ltae`, `inceptiontime`, `transformer` and `msresnet`; `tempcnn` HPO started.

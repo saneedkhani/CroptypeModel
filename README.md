@@ -12,7 +12,7 @@ raw Kaggle parquet (8 areas)  ->  processing1 (checks, cropland pixels)  ->  pro
   ->  production fit  ->  self-tested package with the cropland gate  (outputs/model/production/croptype_model.zip)
 ```
 
-**GPU machine: `bash GPU_COMMANDS.sh`** (all commands, setup -> HPO -> training -> package). **Start here:** [INSTRUCTIONS.md](INSTRUCTIONS.md) (step-by-step for the GPU PC) - [MEMORY.md](MEMORY.md) (project
+**Use the trained model in the web app: [INTEGRATION.md](INTEGRATION.md)** (end-to-end guide). **GPU machine: `bash GPU_COMMANDS.sh`** (all commands, setup -> HPO -> training -> package). **Start here:** [INSTRUCTIONS.md](INSTRUCTIONS.md) (step-by-step for the GPU PC) - [MEMORY.md](MEMORY.md) (project
 facts, decisions, history) - [AGENTS.md](AGENTS.md) and [SKILLS.md](SKILLS.md) (rules and workflow for AI agents) -
 [researchPapers/methodology.md](researchPapers/methodology.md) (how the model is selected).
 

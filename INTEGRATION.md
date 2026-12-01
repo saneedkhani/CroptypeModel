@@ -28,7 +28,7 @@ New-Item -ItemType Directory -Force ml_models
 ```
 
 ```powershell
-Expand-Archive ..\Cropland_Croptype\1_Cropland\Final_Test\cropland_model.zip -DestinationPath ml_models -Force
+Expand-Archive C:\path\to\cropland_model.zip -DestinationPath ml_models -Force
 ```
 
 ```powershell
